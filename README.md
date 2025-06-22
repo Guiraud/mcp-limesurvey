@@ -1,81 +1,86 @@
-# Serveur MCP pour LimeSurvey
+# MCP Server for LimeSurvey
 
-Ce serveur MCP permet d'interagir avec l'API LimeSurvey en respectant les spécifications du [Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18). Il expose les fonctionnalités principales de LimeSurvey sous forme d'endpoints MCP standardisés.
+This MCP server enables interaction with the LimeSurvey API while adhering to the [Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18) specifications. It exposes core LimeSurvey functionality through standardized MCP endpoints.
 
-## Fonctionnalités
+## Features
 
-- 🚀 Création de questionnaires
-- ❓ Ajout de questions et réponses
-- 📋 Gestion des groupes de questions
-- ✅ Activation des sondages
-- 📊 Export des réponses
-- 🔍 Liste des sondages disponibles
+- 🚀 Survey creation
+- ❓ Question and answer management
+- 📋 Question group handling
+- ✅ Survey activation
+- 📊 Response exporting
+- 🔍 List available surveys
 
-## Prérequis
+## Prerequisites
 
 - Python 3.7+
-- Accès à une instance LimeSurvey (version 3.X+)
-- Compte administrateur sur LimeSurvey
+- Access to a LimeSurvey instance (version 3.X+)
+- LimeSurvey admin account
 
 ## Installation
 
-1. Clonez le dépôt :
+1. Clone the repository:
+
 ```bash
-git clone https://gitlab.com/mehdi_guiraud/mcp-limesurvey.git
+git clone https://github.com/your-username/mcp-limesurvey.git
 cd mcp-limesurvey
 ```
 
-2. Configurez les variables d'environnement :
+2. Configure environment variables:
+
 ```bash
 cp .env.example .env
-# Éditez .env avec vos identifiants LimeSurvey
+# Edit .env with your LimeSurvey credentials
 nano .env
 ```
 
-3. Installez les dépendances :
+3. Install dependencies:
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Démarrage du serveur
+## Starting the Server
 
 ```bash
 ./start_server.sh
 ```
 
-Le serveur sera accessible sur `http://localhost:8080`
+The server will be available at `http://localhost:8080`
 
-## Intégration avec Claude Desktop
+## Integration with Claude Desktop
 
-### Étape 1: Ajouter le serveur MCP dans Claude Desktop
+### Step 1: Add the MCP Server in Claude Desktop
 
-1. Ouvrez Claude Desktop
-2. Allez dans **Settings** → **Model Context Protocol**
-3. Cliquez sur **Add Custom Server**
-4. Renseignez les informations :
+1. Open Claude Desktop
+2. Navigate to **Settings** → **Model Context Protocol**
+3. Click **Add Custom Server**
+4. Provide server details:
    - **Server Name**: LimeSurvey MCP
    - **Base URL**: `http://localhost:8080/mcp`
    - **Specification URL**: `http://localhost:8080/spec`
 
-### Étape 2: Utilisation avec Claude Desktop
+### Step 2: Usage with Claude Desktop
 
-Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la syntaxe MCP :
+Interact with LimeSurvey directly from Claude Desktop using MCP syntax:
 
-#### Créer un nouveau questionnaire
+#### Create a new survey
+
 ```json
 {
   "model": "limesurvey",
   "action": "create_survey",
   "parameters": {
-    "survey_title": "Sondage Client",
-    "survey_language": "fr"
+    "survey_title": "Customer Feedback",
+    "survey_language": "en"
   }
 }
 ```
 
-#### Ajouter une question
+#### Add a question
+
 ```json
 {
   "model": "limesurvey",
@@ -83,16 +88,17 @@ Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la s
   "parameters": {
     "survey_id": 123456,
     "group_id": 1,
-    "question_text": "Êtes-vous satisfait de notre service ?",
+    "question_text": "How satisfied are you with our service?",
     "question_type": "5",
     "question_options": {
-      "subquestions": ["Très satisfait", "Satisfait", "Neutre", "Insatisfait", "Très insatisfait"]
+      "subquestions": ["Very satisfied", "Satisfied", "Neutral", "Unsatisfied", "Very unsatisfied"]
     }
   }
 }
 ```
 
-#### Activer un questionnaire
+#### Activate a survey
+
 ```json
 {
   "model": "limesurvey",
@@ -103,7 +109,8 @@ Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la s
 }
 ```
 
-#### Exporter les réponses
+#### Export responses
+
 ```json
 {
   "model": "limesurvey",
@@ -115,43 +122,45 @@ Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la s
 }
 ```
 
-## Endpoints MCP disponibles
+## Available MCP Endpoints
 
-| Action | Paramètres requis | Description |
-|--------|-------------------|-------------|
-| `create_survey` | `survey_title`, `survey_language` | Crée un nouveau questionnaire |
-| `add_question` | `survey_id`, `group_id`, `question_text`, `question_type` | Ajoute une question à un questionnaire |
-| `add_group` | `survey_id`, `group_title`, `group_description` | Ajoute un groupe de questions |
-| `activate_survey` | `survey_id` | Active un questionnaire |
-| `list_surveys` | Aucun | Liste tous les questionnaires |
-| `export_responses` | `survey_id` | Exporte les réponses d'un questionnaire |
+| Action | Required Parameters | Description |
+|--------|---------------------|-------------|
+| `create_survey` | `survey_title`, `survey_language` | Create a new survey |
+| `add_question` | `survey_id`, `group_id`, `question_text`, `question_type` | Add a question to a survey |
+| `add_group` | `survey_id`, `group_title`, `group_description` | Add a question group |
+| `activate_survey` | `survey_id` | Activate a survey |
+| `list_surveys` | None | List all surveys |
+| `export_responses` | `survey_id` | Export survey responses |
 
-## Spécification technique
+## Technical Specification
 
-Le serveur implémente complètement la spécification MCP du 2025-06-18. Vous pouvez accéder à la spécification complète via :
+The server fully implements the MCP specification (2025-06-18). Access the complete specification at:
 
-```
+```http
 GET http://localhost:8080/spec
 ```
 
-## Sécurité
+## Security
 
-1. **Authentification** : Utilise les identifiants stockés dans `.env`
-2. **Validation** : Toutes les requêtes sont validées contre le schéma MCP
-3. **Gestion de session** : Cache et recycle automatiquement les sessions LimeSurvey
+1. **Authentication**: Uses credentials stored in `.env`
+2. **Validation**: All requests are validated against the MCP schema
+3. **Session Management**: Automatically caches and recycles LimeSurvey sessions
 
-## Personnalisation
+## Customization
 
-Pour ajouter de nouvelles méthodes à l'API :
+To add new API methods:
 
-1. Ajoutez le endpoint dans `config/config.yaml`
-2. Implémentez la méthode dans `app/main.py`
-3. Ajoutez la documentation dans la fonction `get_mcp_spec`
+1. Add the endpoint in `config/config.yaml`
+2. Implement the method in `app/main.py`
+3. Update documentation in the `get_mcp_spec` function
 
-## Licence
+## Troubleshooting
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+- Ensure RPC API is enabled in LimeSurvey (`Configuration → Interfaces → Enable RPC API`)
+- Verify correct credentials in `.env`
+- Check server logs for detailed error messages
 
----
+## License
 
-**Note** : Assurez-vous que l'API RPC est activée dans votre LimeSurvey (`Configuration → Interfaces → Activer l'API RPC`).
+This project is licensed under MIT. See [LICENSE](LICENSE) for details.

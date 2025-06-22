@@ -20,12 +20,14 @@ Ce serveur MCP permet d'interagir avec l'API LimeSurvey en respectant les spéci
 ## Installation
 
 1. Clonez le dépôt :
+
 ```bash
-git clone https://github.com/votre-utilisateur/mcp-limesurvey.git
+git clone https://gitlab.com/mehdi_guiraud/mcp-limesurvey.git
 cd mcp-limesurvey
 ```
 
 2. Configurez les variables d'environnement :
+
 ```bash
 cp .env.example .env
 # Éditez .env avec vos identifiants LimeSurvey
@@ -33,6 +35,7 @@ nano .env
 ```
 
 3. Installez les dépendances :
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -64,6 +67,7 @@ Le serveur sera accessible sur `http://localhost:8080`
 Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la syntaxe MCP :
 
 #### Créer un nouveau questionnaire
+
 ```json
 {
   "model": "limesurvey",
@@ -76,6 +80,7 @@ Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la s
 ```
 
 #### Ajouter une question
+
 ```json
 {
   "model": "limesurvey",
@@ -93,6 +98,7 @@ Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la s
 ```
 
 #### Activer un questionnaire
+
 ```json
 {
   "model": "limesurvey",
@@ -104,6 +110,7 @@ Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la s
 ```
 
 #### Exporter les réponses
+
 ```json
 {
   "model": "limesurvey",
@@ -130,7 +137,7 @@ Interagissez avec LimeSurvey directement depuis Claude Desktop en utilisant la s
 
 Le serveur implémente complètement la spécification MCP du 2025-06-18. Vous pouvez accéder à la spécification complète via :
 
-```
+```http
 GET http://localhost:8080/spec
 ```
 
