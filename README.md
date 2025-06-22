@@ -22,7 +22,7 @@ This MCP server enables interaction with the LimeSurvey API while adhering to th
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/mcp-limesurvey.git
+git clone https://gitlab.com/mehdi_guiraud/mcp-limesurvey.git
 cd mcp-limesurvey
 ```
 
