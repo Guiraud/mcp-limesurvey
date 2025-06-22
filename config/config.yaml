@@ -1,0 +1,19 @@
+limesurvey:
+  api_url: "https://quizz.mehdiguiraud.net/index.php/admin/remotecontrol"
+  username: "admin"
+  password: "votre_mot_de_passe"
+mcp:
+  version: "2025-06-18"
+  name: "LimeSurvey MCP Server"
+  description: "Serveur MCP pour l'API LimeSurvey"
+  endpoints:
+    - name: "create_survey"
+      description: "Créer un nouveau questionnaire"
+    - name: "add_question"
+      description: "Ajouter une question à un questionnaire"
+    - name: "activate_survey"
+      description: "Activer un questionnaire"
+    - name: "list_surveys"
+      description: "Lister les questionnaires"
+    - name: "export_responses"
+      description: "Exporter les réponses"
